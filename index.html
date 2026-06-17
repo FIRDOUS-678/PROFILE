@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Creative Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1a1a1a;
+            --accent: #6366f1;
+            --glass: rgba(255, 255, 255, 0.7);
+            --border: rgba(0, 0, 0, 0.1);
+            --card-bg: #f9f9f9;
+        }
+
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --text: #f8fafc;
+            --accent: #818cf8;
+            --glass: rgba(15, 23, 42, 0.8);
+            --border: rgba(255, 255, 255, 0.1);
+            --card-bg: #1e293b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s ease; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.5rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        #theme-toggle {
+            margin-left: 2rem;
+            cursor: pointer;
+            background: var(--accent);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.8rem;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=2070') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #ffffff;
+        }
+
+        h1 { font-family: 'Playfair Display', serif; font-size: 4rem; margin-bottom: 1rem; line-height: 1.1; }
+        .hero p { font-size: 1.2rem; max-width: 600px; opacity: 0.9; margin-bottom: 2rem; }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        /* --- SECTIONS --- */
+        .section { padding: 6rem 10%; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 2rem; }
+        .tag { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); font-weight: 700; display: block; margin-bottom: 0.5rem; }
+
+        /* --- SKILLS GRID --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .skill-card {
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--border);
+            padding: 2.5rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .skill-card:hover { transform: scale(1.05); border-color: var(--accent); }
+
+        .skill-icon {
+            width: 50px; height: 50px; background: var(--accent); color: white;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.2rem; border-radius: 12px; font-weight: 800;
+        }
+
+        /* --- PROJECT CARDS --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: 100%; height: 200px;
+            background-color: #ddd; border-radius: 16px;
+            margin-bottom: 1.5rem; object-fit: cover;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero { background-attachment: scroll; text-align: center; align-items: center; }
+            h1 { font-size: 2.8rem; }
+            .nav-links { display: none; }
+            .section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Firdous fatima.</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#work">Work</a>
+            <button id="theme-toggle">Toggle Theme</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <span class="tag" style="color: #cbd5e1;">Available for Projects</span>
+        <h1 style="color: white;">Developer & <br>Creative Strategist.</h1>
+        <p>Building high-performance web applications and aesthetic digital experiences with a focus on clean code and elegant design.</p>
+        <a href="#work" class="btn">Explore My Work</a>
+    </section>
+
+    <section class="section" id="about" style="background: var(--card-bg);">
+        <div style="max-width: 850px; margin: 0 auto;">
+            <span class="tag">Introduction</span>
+            <h2>Bridging Logic & Creativity</h2>
+            <p style="margin-bottom: 1.5rem;">My journey started with a fascination for how things work under the hood—from the complexity of <strong>Data Structures</strong> and <strong>Assembly Language</strong> to the mathematical elegance of <strong>Finite Automata</strong>. This technical foundation allows me to approach problems with a structured, analytical mindset.</p>
+            <p>I believe technology is most powerful when it’s beautiful. Whether I’m developing an <strong>aesthetic "Zen Garden" clicker game</strong> or designing covers for projects like <em>"Kingdom of Seven,"</em> I strive to blend clean JavaScript with sophisticated UI/UX design.</p>
+        </div>
+    </section>
+
+    <section class="section" id="skills">
+        <div style="text-align: center; margin-bottom: 1rem;">
+            <span class="tag">The Toolkit</span>
+            <h2>Expertise & Tools</h2>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon">JS</div>
+                <h3>JavaScript</h3>
+                <p>Advanced logic, ES6+, and DOM manipulation.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">CSS</div>
+                <h3>Modern UI</h3>
+                <p>Flexbox, Grid, and aesthetic Glassmorphism.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">CS</div>
+                <h3>Core CS</h3>
+                <p>Data Structures, Algorithms & Assembly.</p>
+            </div>
+            <div class="skill-card">
+                <div class="skill-icon">DB</div>
+                <h3>Business</h3>
+                <p>E-commerce, Shopify, and Digital Strategy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="work">
+        <span class="tag">Portfolio</span>
+        <h2>Selected Projects</h2>
+        <div class="project-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1614332287897-cdc485fa562d?auto=format&fit=crop&q=60&w=500" class="card-img" alt="Zen Garden">
+                <span class="tag">Development</span>
+                <h3>Digital Zen Garden</h3>
+                <p>A minimalist clicker game built with JavaScript to explore state management and smooth UI transitions.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&q=60&w=500" class="card-img" alt="E-Book">
+                <span class="tag">UI/UX Design</span>
+                <h3>Kingdom of Seven</h3>
+                <p>Visual identity and cover design for digital publications, focusing on typography and high-impact imagery.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Dark Mode Logic
+        const toggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        toggle.addEventListener('click', () => {
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+            }
+        });
+
+        // Reveal Animation on Scroll
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.skill-card, .card').forEach(el => {
+            el.style.opacity = "0";
+            el.style.transform = "translateY(30px)";
+            el.style.transition = "all 0.6s ease-out";
+            observer.observe(el);
+        });
+    </script>
+    <section class="section" id="contact">
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <span class="tag">Get In Touch</span>
+            <h2>Let's Work Together</h2>
+            <p style="max-width: 600px; margin: 0 auto; opacity: 0.8;">
+                Whether you have a question about a technical project or a creative design, I'm always open to discussing new ideas.
+            </p>
+        </div>
+
+        <div class="contact-container">
+            <form class="contact-form" action="#" method="POST">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email" required>
+                <textarea rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit" class="btn" style="border: none; cursor: pointer; width: 100%;">Send Message</button>
+            </form>
+
+            <div class="contact-info">
+                <div class="info-item">
+                    <strong>Email</strong>
+                    <p>ff7563277fatima660@gmail.com</p>
+                </div>
+                <div class="info-item">
+                    <strong>GitHub</strong>
+                    <p>FIRDOUS-678</p>
+                </div>
+                <div class="info-item">
+                    <strong>LinkedIn</strong>
+                    <p>linkedin.com/in/yourusername</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .contact-form input, .contact-form textarea {
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+
+        .contact-form input:focus, .contact-form textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .info-item strong {
+            display: block;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .info-item p {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</body>
+</html>
